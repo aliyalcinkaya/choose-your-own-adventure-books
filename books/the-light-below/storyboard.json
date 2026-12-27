@@ -1,0 +1,23 @@
+{
+  "1": [
+    "The/Descent",
+    "2",
+    "ink-start"
+  ],
+  "2": [
+    "The/Signal",
+    "3 Open the door|4 Answer the radio",
+    "receiver|ink-start=“Don’t",
+    "ink-start"
+  ],
+  "3": [
+    "The/Keeper",
+    "",
+    "latch|threshold=The sea|ink-door=You’re|ink-door=You grab"
+  ],
+  "4": [
+    "The/Lure",
+    "",
+    "receiver|reflection=“Look|ink-radio=The reef|ink-radio=The lighthouse"
+  ]
+}

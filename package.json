@@ -1,0 +1,14 @@
+{
+  "name": "choose-your-own-adventure-books",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An offline, keyboard-friendly reader for illustrated branching stories.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "export": "node scripts/export.mjs",
+    "test:reader": "node --test scripts/reader.test.mjs"
+  }
+}

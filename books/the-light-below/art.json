@@ -1,0 +1,139 @@
+{
+  "plates": {
+    "ink-start": [
+      73,
+      34,
+      "sea",
+      "A diver swims toward a working lighthouse on the ocean floor.",
+      "wind"
+    ],
+    "latch": [
+      49,
+      48,
+      "sea",
+      "A gloved hand rests against the metal latch.",
+      "click",
+      "CLICK!"
+    ],
+    "threshold": [
+      51,
+      50,
+      "sea",
+      "White light fills the doorway.",
+      "door"
+    ],
+    "ink-door": [
+      72,
+      37,
+      "glass",
+      "A second diver swims past the radio room window.",
+      "radio"
+    ],
+    "receiver": [
+      50,
+      37,
+      "sea",
+      "The red indicator on the radio flickers.",
+      "radio"
+    ],
+    "reflection": [
+      61,
+      39,
+      "sea",
+      "A moving beam is reflected in the glass of the helmet.",
+      "pulse"
+    ],
+    "ink-radio": [
+      67,
+      39,
+      "sea",
+      "A vast eye opens under the lighthouse.",
+      "howl"
+    ]
+  },
+  "strips": {
+    "latch": [
+      "ink-inserts",
+      0
+    ],
+    "threshold": [
+      "ink-reaction",
+      0
+    ],
+    "receiver": [
+      "ink-inserts",
+      1
+    ],
+    "reflection": [
+      "ink-reaction",
+      1
+    ]
+  },
+  "reactions": {
+    "3:ink-door": "threshold",
+    "4:ink-radio": "reflection"
+  },
+  "lights": {
+    "ink-start": [
+      0.625,
+      0.241,
+      0.11
+    ],
+    "receiver": [
+      0.495,
+      0.58,
+      0.096,
+      "255,53,25"
+    ],
+    "threshold": [
+      0.506,
+      0.445,
+      0.237
+    ],
+    "reflection": [
+      0.713,
+      0.298,
+      0.115
+    ],
+    "ink-door": [
+      0.433,
+      0.267,
+      0.11
+    ],
+    "ink-radio": [
+      0.729,
+      0.087,
+      0.076
+    ]
+  },
+  "current": {
+    "ink-start": [
+      0.84,
+      0.285
+    ],
+    "ink-door": [
+      0.81,
+      0.27
+    ],
+    "ink-radio": [
+      0.282,
+      0.55
+    ],
+    "threshold": [
+      0.509,
+      0.452
+    ],
+    "latch": [
+      0.12,
+      0.44
+    ],
+    "receiver": [
+      0.82,
+      0.43
+    ],
+    "reflection": [
+      0.18,
+      0.78
+    ]
+  }
+}

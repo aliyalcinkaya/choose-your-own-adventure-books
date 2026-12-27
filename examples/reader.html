@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#04151d" />
+    <title>The Light Below · An interactive adventure</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc044' d='M2 4l14 5 14-5v21l-14 5-14-5z'/%3E%3Cpath stroke='%23041e25' stroke-width='2' d='M16 8v20'/%3E%3C/svg%3E"
+    />
+    <!-- css -->
+  </head>
+  <body>
+    <!-- symbols -->
+    <main
+      id="reader"
+      data-variant="ink"
+      data-page="start"
+      data-playing="false"
+      aria-label="The Light Below"
+    >
+      <div class="stage">
+        <canvas id="ocean" role="img"></canvas>
+        <div class="shade"></div>
+      </div>
+      <header>
+        <div class="chapter">
+          <svg aria-hidden="true"><use href="#book" /></svg>
+          <span id="chapter-name">The Light Below</span>
+        </div>
+        <nav aria-label="Playback settings">
+          <!-- playback -->
+        </nav>
+      </header>
+      <article id="page">
+        <h1></h1>
+        <div id="story-copy"></div>
+        <div id="choices" role="group" aria-label="Choose your path"></div>
+      </article>
+      <footer>
+        <div class="key-guide" aria-hidden="true">
+          <span
+            ><kbd
+              ><svg><use href="#select" /></svg></kbd
+            ><kbd
+              ><svg class="down"><use href="#select" /></svg
+            ></kbd>
+            Select</span
+          >
+          <span
+            ><kbd class="enter"
+              >Enter <svg><use href="#return" /></svg
+            ></kbd>
+            Confirm</span
+          >
+        </div>
+        <nav id="styles" aria-label="Illustration style">
+          <button
+            id="prev"
+            aria-keyshortcuts="ArrowLeft"
+            aria-label="Previous style"
+            title="Previous style (←)"
+          >
+            <svg class="left" aria-hidden="true"><use href="#next" /></svg>
+          </button>
+          <span class="style-name"
+            ><svg aria-hidden="true"><use href="#brush" /></svg><span id="style-label"></span
+            ><small id="style-number"></small
+          ></span>
+          <button
+            id="next-style"
+            aria-keyshortcuts="ArrowRight"
+            aria-label="Next style"
+            title="Next style (→)"
+          >
+            <svg aria-hidden="true"><use href="#next" /></svg>
+          </button>
+        </nav>
+      </footer>
+      <div id="movie" hidden>
+        <canvas id="sequence" aria-hidden="true"></canvas>
+        <div id="lettering" aria-hidden="true"></div>
+        <div id="caption" role="status"></div>
+        <div class="transport">
+          <button id="skip" title="Skip animation (Enter)">
+            Skip <svg aria-hidden="true"><use href="#next" /></svg>
+          </button>
+        </div>
+        <div id="progress"></div>
+      </div>
+      <div id="paused" hidden>Paused</div>
+      <div id="view-note" role="status" hidden></div>
+      <div class="sr-only" id="announce" role="status" aria-atomic="true"></div>
+    </main>
+    <!-- licenses -->
+    <!-- js -->
+  </body>
+</html>

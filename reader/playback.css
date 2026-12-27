@@ -1,0 +1,836 @@
+/* The print masthead and the choice brushwork come from the shared pulp reader. */
+.journey {
+  --cool: #a8d6d2;
+}
+#reader.journey .stage {
+  inset: 0;
+}
+#reader.journey header {
+  justify-content: space-between;
+}
+#reader.journey .chapter,
+#reader.journey footer {
+  visibility: visible;
+}
+#read-aloud {
+  width: auto;
+  border-radius: 999px;
+  padding-inline: 0.84em;
+  gap: 0.55em;
+  white-space: nowrap;
+  font:
+    500 clamp(14px, 1.91dvh, 20px)/1 Barlow,
+    sans-serif;
+}
+#read-aloud svg {
+  width: 1.29em;
+  height: 1.29em;
+}
+#read-aloud i {
+  width: 1.65em;
+  height: 0.94em;
+  padding: 0.15em;
+  box-sizing: border-box;
+  border-radius: 1em;
+  background: #f8efdb50;
+}
+#read-aloud i::after {
+  content: '';
+  display: block;
+  width: 0.64em;
+  height: 0.64em;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: translate 0.15s;
+}
+#read-aloud[aria-pressed='true'] i,
+#read-aloud:hover i {
+  background: var(--night);
+}
+#read-aloud[aria-pressed='true'] i::after {
+  translate: 0.71em 0;
+  background: var(--sun);
+}
+@media (max-width: 720px) {
+  #read-aloud {
+    font-size: 13px;
+    gap: 0.4em;
+    padding-inline: 0.66em;
+  }
+}
+@media (max-width: 494px) {
+  .journey:not([data-page='start']) #read-aloud {
+    width: var(--controls);
+    padding: 0;
+  }
+  .journey:not([data-page='start']) #read-aloud :is(span, i) {
+    display: none;
+  }
+}
+@media (max-width: 391px) {
+  #reader.journey #read-aloud i {
+    display: none;
+  }
+  #reader.journey header nav {
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  #reader.journey header nav {
+    gap: 3px;
+  }
+  #reader.journey #read-aloud {
+    font-size: 12px;
+  }
+}
+.journey .chapter {
+  text-shadow:
+    0 2px 6px #000,
+    0 0 12px #000;
+}
+.journey .stage::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 15, 21, 0.56),
+    transparent 16%,
+    transparent 78%,
+    rgba(0, 13, 20, 0.67)
+  );
+}
+#reader.journey .shade {
+  background: linear-gradient(90deg, #02131c 0%, #02131cee 21%, #02131cce 34%, #02131c00 58%);
+}
+#reader.journey[data-page='start'] .shade {
+  background: linear-gradient(90deg, #00131ec2 0%, #00131e72 29%, transparent 54%);
+}
+#reader.journey[data-playing='true'] .shade {
+  background: none;
+}
+.journey #movie {
+  background: transparent;
+}
+.journey #page {
+  width: 40vw;
+  top: 14dvh;
+  bottom: 12dvh;
+  --letter-size: min(7vw, 10.8dvh);
+}
+.journey[data-page='start'] #page {
+  --letter-size: min(9.45vw, 14.35dvh);
+  width: 43vw;
+}
+#reader.journey h1 {
+  position: relative;
+}
+#reader.journey h1 span + span {
+  font-size: 1.09em;
+}
+#reader.journey[data-page='start'] h1 span + span {
+  font-size: 0.747em;
+  line-height: 1.04;
+}
+#reader.journey[data-page='start'] h1 span:first-child {
+  letter-spacing: 0.015em;
+}
+.journey #story-copy {
+  width: min(35vw, 60dvh);
+  font-size: clamp(16px, min(1.55vw, 2.57dvh), 32px);
+  margin-top: 3.2dvh;
+  line-height: 1.39;
+}
+.journey #story-copy p {
+  text-wrap: pretty;
+}
+#reader.journey[data-page='start'] #story-copy {
+  width: min(30vw, 45dvh);
+  margin-top: 3.5dvh;
+}
+.journey #story-copy .author {
+  color: #ffdc8e;
+  font:
+    700 0.92em/1.15 Condensed,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.195em;
+  margin-bottom: 2.2dvh;
+}
+#ending {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  letter-spacing: 0.15em;
+  font:
+    700 clamp(15px, 2dvh, 26px) Condensed,
+    sans-serif;
+  text-transform: uppercase;
+  color: var(--sun);
+  margin-bottom: 3.8dvh;
+}
+#ending {
+  text-shadow:
+    0 1px 3px #000,
+    0 1px 9px #000,
+    0 1px 20px #031119;
+}
+#ending svg {
+  width: 1.3em;
+  height: 1.3em;
+  filter: drop-shadow(0 1px 3px #000);
+}
+#ending::after {
+  content: '';
+  width: 3.2em;
+  height: 1px;
+  background: currentColor;
+}
+#reader.journey #choices {
+  width: min(35.2vw, 60dvh);
+  margin-top: 3.1dvh;
+  row-gap: max(7px, 1.2dvh);
+}
+#reader.journey[data-page='start'] #choices {
+  width: min(29vw, 45dvh);
+  margin-top: 4dvh;
+}
+.journey .choice {
+  min-height: clamp(48px, 7.45dvh, 108px);
+  font-size: min(2vw, 3.32dvh);
+}
+.journey .choice .label {
+  padding: 0.4em 0.8em 0.4em 0.96em;
+  gap: 0.6em;
+}
+.journey .choice .label > span {
+  flex: 1;
+}
+.journey .choice small {
+  font:
+    700 0.59em/1.2 Condensed,
+    sans-serif;
+  opacity: 0.84;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.journey .choice .go {
+  width: 1em;
+}
+#reader.journey[data-compact='true'] #page {
+  --letter-size: min(6.4vw, 9.35dvh);
+}
+#reader.journey[data-compact='true'] #choices {
+  margin-top: 2.4dvh;
+}
+#reader.journey[data-compact='true'] .choice {
+  min-height: 6.6dvh;
+}
+#reader.journey[data-compact='true'] #ending {
+  margin-bottom: 2.6dvh;
+}
+#reader.journey[data-compact='true'] #story-copy {
+  margin-top: 2.65dvh;
+}
+.journey #caption {
+  font-size: clamp(19px, min(1.9vw, 3.37dvh), 39px);
+  text-transform: none;
+  font-family: Letter, Barlow, sans-serif;
+  letter-spacing: 0.006em;
+  text-wrap: pretty;
+  max-width: min(72vw, 36em);
+  bottom: calc(var(--bottom) + var(--deck) + 3.6dvh);
+  transform: rotate(-1.3deg);
+  transform-origin: bottom left;
+  box-shadow:
+    5px 6px 0 #030c0f,
+    0 4px 24px #0005;
+  padding: 0.5em 0.88em 0.6em;
+}
+.journey #lettering {
+  transform: rotate(9deg);
+  top: 18%;
+  right: 8%;
+  font-size: min(9vw, 14dvh);
+}
+.sideways kbd svg {
+  transform: rotate(-90deg);
+}
+.sideways kbd svg.down {
+  transform: rotate(90deg);
+}
+#transport {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  gap: 1px;
+  background: #02131de3;
+  border: 1px solid #fdeac063;
+  border-radius: 30px;
+}
+#position {
+  width: 4.65em;
+  text-align: center;
+  font:
+    700 clamp(14px, 1.86dvh, 20px) Condensed,
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+#transport button,
+.folio button,
+.modal-head button {
+  width: var(--deck);
+  height: var(--deck);
+  border-radius: 50%;
+  font-size: calc(var(--deck) * 0.29);
+}
+#actions {
+  gap: 1.75vw;
+  margin-left: auto;
+}
+#actions button {
+  font-size: clamp(15px, 1.96dvh, 22px);
+  color: #fff7e5;
+  gap: 0.54em;
+  text-shadow: 0 1px 6px #020a0e;
+  min-height: var(--deck);
+  white-space: nowrap;
+}
+#actions button:not(#skip) {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+#actions button:not(#skip) svg {
+  height: 1.27em;
+  width: 1.41em;
+  color: var(--sun);
+  filter: drop-shadow(1px 2px 2px #000b);
+}
+#total {
+  opacity: 0.84;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.87em;
+}
+#actions #skip:hover {
+  color: var(--night);
+  text-shadow: none;
+}
+#actions button:hover {
+  color: var(--sun);
+}
+#transport button:hover,
+.folio button:hover,
+.modal-head button:hover {
+  color: var(--night);
+  background: var(--sun);
+}
+.journey button:disabled {
+  opacity: 0.38;
+  cursor: default;
+  pointer-events: none;
+}
+#reader.journey[data-playing='false'] #actions button:not(#skip) {
+  padding-inline: 0.96em;
+  border-radius: 999px;
+  border: 1px solid #f5f1dc55;
+  background: #06141ccb;
+  backdrop-filter: blur(9px);
+}
+#reader.journey[data-playing='false'] #actions {
+  gap: 0.66em;
+}
+.journey dialog {
+  background: #061a24;
+  color: var(--paper);
+  padding: 0;
+  border: 1px solid #f7e6bc61;
+  max-width: 94vw;
+  max-height: 94dvh;
+  box-shadow: 0 12px 40px #0006;
+  width: min(790px, 94vw);
+  border-radius: 12px;
+}
+.journey dialog::backdrop {
+  background: #010b11dc;
+  backdrop-filter: blur(9px);
+}
+.journey dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-head,
+.folio {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  justify-content: space-between;
+  flex: none;
+  padding: 0.65em 1.25em;
+}
+.modal-head h2 {
+  font:
+    400 clamp(24px, 3.3dvh, 34px)/1 Bangers,
+    sans-serif;
+  letter-spacing: 0.05em;
+  color: var(--sun);
+  margin: 0;
+}
+.modal-head nav {
+  gap: 0.4em;
+}
+.modal-head #plate-link {
+  width: auto;
+  height: auto;
+  padding: 0.51em 0.75em;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 1.25;
+  border-radius: 5px;
+  background: #173441;
+}
+.modal-head #plate-link:hover {
+  color: var(--sun);
+  background: #284e5f;
+}
+#facsimile {
+  height: 94dvh;
+}
+#paper {
+  flex: 1;
+  min-height: 0;
+  background: #01121a;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#paper img {
+  display: block;
+  max-width: 100%;
+  height: 100%;
+  margin: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.large #paper img {
+  height: auto;
+  width: 100%;
+  max-width: none;
+  min-width: 630px;
+  cursor: zoom-out;
+}
+.folio {
+  justify-content: center;
+  gap: 0.4em;
+}
+.folio label {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-variant-numeric: tabular-nums;
+}
+.folio input {
+  appearance: textfield;
+  width: 3em;
+  border-radius: 5px;
+  line-height: 1.65;
+  border: 1px solid #fff5;
+  text-align: center;
+  font: inherit;
+  padding: 0.35em 0;
+  color: #fff;
+  background: #0b3141;
+}
+.folio input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.folio #play-print {
+  width: auto;
+  border-radius: 6px;
+  background: var(--sun);
+  color: var(--night);
+  gap: 0.5em;
+  white-space: nowrap;
+  font:
+    400 1.18em Bangers,
+    sans-serif;
+  letter-spacing: 0.045em;
+  padding-inline: 1em;
+  margin-left: 1.2em;
+}
+#play-print svg {
+  width: 1em;
+  height: 1em;
+}
+.folio #play-print:hover {
+  background: #ffde85;
+}
+.journal-text {
+  padding: 0 1.55em 1.6em;
+  overflow: auto;
+  font-size: clamp(15px, 1.95dvh, 21px);
+  line-height: 1.45;
+}
+.journal-text h3 {
+  font:
+    700 0.95em Condensed,
+    sans-serif;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  color: #a2ded7;
+  margin: 1.45em 0 0.7em;
+}
+.journal-text h3:first-child {
+  margin-top: 0.35em;
+}
+#route,
+#found {
+  display: flex;
+  gap: 0.4em;
+  flex-wrap: wrap;
+}
+.journal-text button {
+  padding: 0.56em 0.77em;
+  background: #173441;
+  gap: 0.55em;
+  border-radius: 5px;
+}
+.journal-text button:hover {
+  background: #284e5f;
+}
+.journal-text button small {
+  color: var(--sun);
+  font-family: Condensed;
+}
+#saving {
+  color: #b7c8c9;
+  margin-top: 1.8em;
+  font-size: 0.9em;
+}
+@media (max-width: 1060px) {
+  .journey .chapter {
+    font-size: 13px;
+    gap: 0.7em;
+  }
+  #reader.journey #choices,
+  .journey #story-copy {
+    width: 39vw;
+  }
+  #reader.journey[data-page='start'] #choices {
+    width: 34vw;
+  }
+  .journey .choice {
+    font-size: min(2.4vw, 3.3dvh);
+  }
+  .journey #page {
+    width: 42vw;
+  }
+  .journey #paused {
+    top: calc(var(--top) + var(--controls) + 9px);
+  }
+}
+@media (max-width: 900px) {
+  #actions button {
+    font-size: 14px;
+  }
+  #total {
+    display: none;
+  }
+}
+@media (orientation: portrait), (max-aspect-ratio: 11/10) and (min-height: 610px) {
+  #reader.journey:not([data-playing='true']) .shade {
+    background: linear-gradient(0deg, #04141d 0%, #04141df0 40%, #04141d70 52%, transparent 68%);
+  }
+  #reader.journey[data-page='start'] .shade {
+    background: linear-gradient(0deg, #04141d 0%, #04141df0 37%, #04141d60 52%, transparent 65%);
+  }
+  #reader.journey .stage:after {
+    background: linear-gradient(180deg, #010e1ca1, transparent 23%);
+  }
+  #reader.journey #page {
+    width: auto;
+    top: auto;
+    right: var(--gutter);
+    bottom: calc(var(--bottom) + var(--deck) + 2.8dvh);
+    --letter-size: min(13vw, 7.1dvh);
+  }
+  #reader.journey[data-page='start'] #page {
+    --letter-size: min(16.8vw, 9.2dvh);
+  }
+  #reader.journey[data-compact='true'] #page {
+    --letter-size: min(11vw, 6dvh);
+  }
+  #reader.journey #story-copy,
+  #reader.journey[data-page='start'] #story-copy {
+    width: min(100%, 28em);
+    font-size: clamp(15px, min(4.26vw, 2.18dvh), 24px);
+    margin-top: 2.05dvh;
+    line-height: 1.26;
+  }
+  #reader.journey #choices,
+  #reader.journey[data-page='start'] #choices {
+    width: min(100%, 55dvh);
+    margin-top: 2.1dvh;
+    row-gap: 0.95dvh;
+  }
+  #reader.journey .choice {
+    min-height: clamp(40px, 6dvh, 68px);
+    font-size: clamp(19px, min(5.65vw, 3dvh), 32px);
+  }
+  #reader.journey[data-compact='true'] .shade {
+    background: linear-gradient(0deg, #04141d 39%, #04141df6 46%, #04141d97 58%, transparent 74%);
+  }
+  #reader.journey #story-copy {
+    text-shadow: 0 2px 5px #03141d;
+  }
+  #reader.journey .author {
+    margin-bottom: 1.6dvh;
+    font-size: 0.91em;
+  }
+  #reader.journey #ending {
+    margin-bottom: 2.4dvh;
+    font-size: clamp(13px, 1.9dvh, 20px);
+  }
+  .journey #caption {
+    max-width: min(87vw, 30em);
+    font-size: clamp(18px, 4.85vw, 26px);
+    bottom: calc(var(--bottom) + var(--deck) + 3.4dvh);
+  }
+  .journey #lettering {
+    font-size: 16vw;
+  }
+  .journey .key-guide {
+    display: none;
+  }
+  #transport {
+    position: static;
+    translate: none;
+  }
+}
+@media (max-width: 640px) {
+  .journey header nav {
+    gap: 5px;
+  }
+  .journey .chapter {
+    font-size: 12px;
+    gap: 0.55em;
+  }
+  .journey .chapter svg {
+    display: none;
+  }
+  #reader.journey[data-playing='false'] #actions {
+    margin: auto;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5em;
+  }
+  #reader.journey[data-playing='false'] #actions button {
+    font-size: 14px;
+    min-height: 38px;
+  }
+  .journey #actions #total {
+    display: inline;
+  }
+  .journey dialog {
+    border-radius: 8px;
+  }
+  .modal-head {
+    padding: 0.5em 0.8em;
+    gap: 0.28em;
+  }
+  .modal-head nav {
+    gap: 0.18em;
+  }
+  .modal-head #plate-link {
+    font-size: 13px;
+    padding: 0.48em 0.56em;
+  }
+  .modal-head h2 {
+    font-size: clamp(17px, 5.7vw, 25px);
+  }
+  .folio {
+    padding: 0.5em 0.2em;
+    gap: 0;
+    font-size: 14px;
+  }
+  .folio button,
+  .modal-head button {
+    height: 35px;
+    width: 35px;
+    font-size: 12px;
+  }
+  .folio #play-print {
+    padding-inline: 0.7em;
+    margin-left: 0.25em;
+    letter-spacing: 0.025em;
+    font-size: 16px;
+  }
+  .folio #play-print svg {
+    display: none;
+  }
+  .folio label {
+    gap: 0.26em;
+  }
+  .folio input {
+    width: 2.4em;
+  }
+  #position {
+    width: 3.5em;
+  }
+  .journal-text {
+    padding-inline: 1em;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  #reader.journey #page {
+    top: 14dvh;
+    bottom: 12dvh;
+    --letter-size: min(6vw, 9.25dvh);
+  }
+  #reader.journey[data-page='start'] #page {
+    --letter-size: min(9.5vw, 14.1dvh);
+  }
+  #reader.journey[data-compact='true'] #page {
+    --letter-size: min(5.2vw, 8dvh);
+  }
+  #reader.journey #story-copy,
+  #reader.journey[data-page='start'] #story-copy {
+    width: min(39vw, 78dvh);
+    font-size: clamp(12px, 3.2dvh, 17px);
+    line-height: 1.19;
+    margin-top: 2.4dvh;
+  }
+  #reader.journey .choice {
+    font-size: clamp(15px, min(2.5vw, 4.5dvh), 23px);
+    min-height: 8.5dvh;
+  }
+  #reader.journey #choices,
+  #reader.journey[data-page='start'] #choices {
+    width: min(40vw, 72dvh);
+    gap: 1.05dvh;
+    margin-top: 2.45dvh;
+  }
+  #reader.journey[data-page='start'] #choices {
+    width: min(34vw, 56dvh);
+  }
+  #reader.journey .author {
+    margin-bottom: 1.45dvh;
+  }
+  #reader.journey #ending {
+    margin-bottom: 2.1dvh;
+    font-size: 11px;
+  }
+  #reader.journey .choice .label {
+    padding-block: 0.25em;
+  }
+  #reader.journey .chapter {
+    font-size: 11px;
+  }
+  #reader.journey .key-guide {
+    font-size: 11px;
+  }
+  #actions button,
+  #reader.journey[data-playing='false'] #actions button {
+    font-size: 12px;
+    min-height: 32px;
+  }
+  #reader.journey[data-playing='false'] #actions {
+    margin-left: auto;
+    margin-right: 0;
+    width: auto;
+  }
+  #reader.journey #total {
+    display: none;
+  }
+  .journey #caption {
+    font-size: clamp(14px, 3.8dvh, 20px);
+    max-width: 74vw;
+    line-height: 1.15;
+    padding: 0.4em 0.66em;
+  }
+  .modal-head,
+  .folio {
+    padding-block: 0.2em;
+  }
+}
+@media (max-width: 359px) {
+  .journey #actions #total {
+    display: none;
+  }
+  #reader.journey {
+    --controls: 30px;
+  }
+  #reader.journey #story-copy {
+    font-size: 14px;
+  }
+}
+#reader.journey[data-page='start'] h1 {
+  filter: drop-shadow(0.035em 0.045em 0 #010a12) drop-shadow(0 0.04em 0.12em #040f1ad6);
+}
+#reader.journey .choice .mark {
+  transform: rotate(-5deg);
+}
+#reader.journey #page:has(.choice:nth-child(4)) {
+  --letter-size: min(5.35vw, 7.8dvh);
+}
+#reader.journey #page:has(.choice:nth-child(4)) #story-copy {
+  font-size: clamp(15px, min(1.49vw, 2.32dvh), 29px);
+  margin-top: 2dvh;
+}
+#reader.journey #page:has(.choice:nth-child(4)) .choice {
+  min-height: 6dvh;
+  font-size: min(1.95vw, 3.1dvh);
+}
+#reader.journey #page:has(.choice:nth-child(4)) #choices {
+  margin-top: 2dvh;
+  gap: 0.77dvh;
+}
+#reader.journey #page:has(.choice:nth-child(4)) .label {
+  padding-block: 0.27em;
+}
+#reader.journey #leaf-name {
+  font-weight: 600;
+  text-align: center;
+  min-width: 6em;
+}
+@media (min-aspect-ratio: 11/10) {
+  #reader.journey[data-page='start'] .shade {
+    background: linear-gradient(90deg, #030e19da 0%, #04121d97 29%, transparent 58%);
+  }
+}
+@media (orientation: portrait), (max-aspect-ratio: 11/10) and (min-height: 610px) {
+  #reader.journey #page:has(.choice:nth-child(4)) {
+    --letter-size: min(10vw, 5.7dvh);
+  }
+  #reader.journey #page:has(.choice:nth-child(4)) .choice {
+    min-height: max(38px, 5.6dvh);
+    font-size: clamp(17px, min(5.4vw, 2.85dvh), 31px);
+  }
+  #reader.journey #page:has(.choice:nth-child(4)) #story-copy {
+    font-size: clamp(14px, min(4.16vw, 2.05dvh), 21px);
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  #reader.journey #page:has(.choice:nth-child(4)) .choice {
+    font-size: clamp(14px, min(2.2vw, 4dvh), 21px);
+    min-height: 7dvh;
+  }
+  #reader.journey #page:has(.choice:nth-child(4)) #story-copy {
+    font-size: clamp(12px, 3.05dvh, 15px);
+    margin-top: 1.4dvh;
+  }
+}
+@media (max-width: 420px) {
+  .folio {
+    gap: 0;
+  }
+  .folio #play-print {
+    font-size: 14px;
+    padding-inline: 0.47em;
+  }
+  #reader.journey #leaf-name {
+    min-width: 0;
+    font-size: 13px;
+  }
+}

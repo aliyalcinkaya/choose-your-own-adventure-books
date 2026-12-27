@@ -1,0 +1,46 @@
+{
+  "model": "Kokoro-82M v1.0",
+  "voice": "am_michael",
+  "sampleRate": 24000,
+  "tracks": {
+    "1": {
+      "script": "4f041d8bf416420d7c728ec63d3f03afd50aafd792bb2cd9612092a9b45aa96c",
+      "audio": "efe8040b9630461b31ab60816aadba0fa6500ca9a56a331c8a9002d46a8831c2",
+      "duration": 3.91,
+      "starts": [
+        0.0
+      ]
+    },
+    "2": {
+      "script": "a8b52effee77ddda16d020455fc01c2445b498d7f4851929eafad9ac8e362b64",
+      "audio": "57d5dcd3d7e348f093b315843b0101d7911255ad8380f482e50160d50686743e",
+      "duration": 4.64,
+      "starts": [
+        0.0,
+        2.79
+      ]
+    },
+    "3": {
+      "script": "2d2038b04d413a47b0fa6fd96f6eb8dff70500038b1502c4cf875ca6fa5c5117",
+      "audio": "75d655c3c9fee79bf55aaa3275e97b93af282f00b9614e9684179906ff026360",
+      "duration": 11.615,
+      "starts": [
+        0.0,
+        1.725,
+        3.94,
+        8.13
+      ]
+    },
+    "4": {
+      "script": "887628bb66c221a46368e283a8ab20937199a8173eb017d93c02cfe484df2012",
+      "audio": "ff275aa21034df265af24488b5759a5604d7be6777fba3a6accd021b920f6fed",
+      "duration": 9.055,
+      "starts": [
+        0.0,
+        1.465,
+        3.015,
+        5.59
+      ]
+    }
+  }
+}

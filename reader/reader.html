@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#04151d" />
+    <title>{{title}} · {{author}}</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E{{emblem}}%3C/svg%3E"
+    />
+    <!-- css -->
+  </head>
+  <body>
+    <!-- symbols -->
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="sub" viewBox="0 0 36 29">
+        <path d="M2 18c0-12 32-12 32 0v3c-4 7-28 7-32 0Zm10-9c0-9 12-9 12 0M3 16h30M3 21h30" />
+        <path d="M9 18.4h1m7.5 0h1m7.5 0h1" stroke-width="2.1" />
+      </symbol>
+      <symbol id="ship" viewBox="0 0 32 28">
+        <path d="m3 17 25-14-10 22-4-9-11 1Zm11-1L28 3M3 25l6-5m1 5 2-2" />
+      </symbol>
+      <symbol id="narrator" viewBox="0 0 24 24">
+        <path
+          d="M3 16v-4a9 9 0 0 1 18 0v4M6 13h1v7H6q-3 0-3-3v-1q0-3 3-3Zm12 0h-1v7h1q3 0 3-3v-1q0-3-3-3Z"
+        />
+        <path d="M10.5 12v4m3-6v8" stroke-width="1.7" />
+      </symbol>
+      <symbol id="home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3Z" /></symbol>
+      <symbol id="journal" viewBox="0 0 24 24">
+        <path
+          d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17H6a1 1 0 0 1-1-1ZM3 7h4m-4 5h4m-4 5h4m4-9h5m-5 4h4"
+        />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+      <symbol id="resize" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m16 16 6 6M7 10h6m-3-3v6" />
+      </symbol>
+      <symbol id="shrink" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m16 16 6 6M7 10h6" />
+      </symbol>
+      <symbol id="flag" viewBox="0 0 28 28">
+        <path d="M5 25V4c6-5 13 5 19 0v13c-6 5-13-5-19 0" />
+      </symbol>
+    </svg>
+    <main
+      id="reader"
+      class="journey"
+      data-book="{{id}}"
+      data-variant="ink"
+      data-page="start"
+      data-playing="false"
+      aria-label="{{title}}"
+    >
+      <div class="stage">
+        <canvas id="ocean" role="img" aria-label="{{description}}"></canvas>
+        <div class="shade"></div>
+      </div>
+      <header>
+        <div class="chapter">
+          <svg aria-hidden="true"><use href="#book" /></svg>
+          <span id="chapter-name">{{title}}</span>
+        </div>
+        <nav aria-label="Playback settings">
+          <button
+            id="cover"
+            title="Back to cover (Esc)"
+            aria-label="Back to cover"
+            aria-keyshortcuts="Escape"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#home" /></svg>
+          </button>
+          <button
+            id="original"
+            title="Read the original page (B)"
+            aria-label="Read the original page"
+            aria-keyshortcuts="B"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#book" /></svg>
+          </button>
+          <button
+            id="read-aloud"
+            hidden
+            type="button"
+            aria-pressed="false"
+            aria-label="Read aloud"
+            aria-keyshortcuts="V"
+            title="Turn on narration (V)"
+          >
+            <svg aria-hidden="true"><use href="#narrator" /></svg>
+            <span>Read aloud</span><i aria-hidden="true"></i>
+          </button>
+          <!-- playback -->
+        </nav>
+      </header>
+      <article id="page">
+        <div id="ending" hidden>
+          <svg aria-hidden="true"><use href="#flag" /></svg>The End
+        </div>
+        <h1>{{heading}}</h1>
+        <div id="story-copy"></div>
+        <div id="choices" role="group" aria-label="Choose your path"></div>
+      </article>
+      <div id="movie" hidden>
+        <div id="lettering" aria-hidden="true"></div>
+        <div id="caption" role="status" aria-atomic="true"></div>
+        <div id="progress"></div>
+      </div>
+      <footer>
+        <div class="key-guide" aria-hidden="true">
+          <span id="arrow-help"
+            ><kbd
+              ><svg><use href="#select" /></svg></kbd
+            ><kbd
+              ><svg class="down"><use href="#select" /></svg></kbd
+            ><span id="arrow-action">Select</span></span
+          >
+          <span
+            ><kbd class="enter"
+              >Enter <svg><use href="#return" /></svg></kbd
+            ><span id="enter-action">Confirm</span></span
+          >
+        </div>
+        <nav id="transport" aria-label="Read the panels" hidden>
+          <button id="earlier" aria-label="Previous panel" title="Previous panel (←)">
+            <svg aria-hidden="true" class="left"><use href="#next" /></svg>
+          </button>
+          <span id="position"></span>
+          <button id="later" aria-label="Next panel" title="Next panel (→)">
+            <svg aria-hidden="true"><use href="#next" /></svg>
+          </button>
+        </nav>
+        <nav id="actions" aria-label="Book tools">
+          <button id="skip" hidden>
+            Skip scene <svg aria-hidden="true"><use href="#next" /></svg>
+          </button>
+          <button id="replay" title="Replay scene (R)" aria-keyshortcuts="R" hidden>
+            <svg aria-hidden="true"><use href="#retry" /></svg>Replay
+          </button>
+          <button id="open-print" hidden title="Read the original book (B)">
+            <svg aria-hidden="true"><use href="#book" /></svg>Original book
+          </button>
+          <button id="log" title="{{log}} (L)" aria-label="{{log}}" aria-keyshortcuts="L">
+            <svg aria-hidden="true"><use href="#journal" /></svg>{{log}} <span id="total"></span>
+          </button>
+        </nav>
+      </footer>
+      <div id="paused" hidden>Paused</div>
+      <div id="view-note" role="status" hidden></div>
+      <div class="sr-only" id="announce" role="status" aria-atomic="true"></div>
+      <dialog id="facsimile" aria-labelledby="book-heading">
+        <div class="modal-head">
+          <h2 id="book-heading">Original book</h2>
+          <nav aria-label="Page display">
+            <button id="plate-link" type="button" hidden></button>
+            <button id="zoom" aria-label="Zoom in">
+              <svg aria-hidden="true"><use href="#resize" /></svg>
+            </button>
+            <button class="dismiss" aria-label="Close original book">
+              <svg aria-hidden="true"><use href="#close" /></svg>
+            </button>
+          </nav>
+        </div>
+        <div id="paper"><img id="print" alt="" /></div>
+        <nav class="folio" aria-label="Printed page navigation">
+          <button id="earlier-print" aria-label="Previous printed page">
+            <svg class="left"><use href="#next" /></svg>
+          </button>
+          <span id="leaf-name" hidden></span>
+          <label id="page-picker"
+            >Page
+            <input
+              id="printed-number"
+              type="number"
+              min="1"
+              max="{{last}}"
+              inputmode="numeric"
+              aria-label="Page number"
+            />
+            <span>of {{last}}</span></label
+          >
+          <button id="later-print" aria-label="Next printed page">
+            <svg><use href="#next" /></svg>
+          </button>
+          <button id="play-print">
+            <svg><use href="#play" /></svg><span>Play this page</span>
+          </button>
+        </nav>
+      </dialog>
+      <dialog id="logbook" aria-labelledby="log-heading">
+        <div class="modal-head">
+          <h2 id="log-heading">{{log}}</h2>
+          <nav aria-label="Close log">
+            <button class="dismiss" aria-label="Close {{log}}">
+              <svg aria-hidden="true"><use href="#close" /></svg>
+            </button>
+          </nav>
+        </div>
+        <div class="journal-text">
+          <h3 id="path-title">Your route</h3>
+          <div id="route"></div>
+          <h3 id="found-title">Endings</h3>
+          <div id="found"></div>
+          <p id="saving"></p>
+        </div>
+      </dialog>
+    </main>
+    <!-- licenses -->
+    <!-- js -->
+  </body>
+</html>

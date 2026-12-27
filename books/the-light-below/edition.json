@@ -1,0 +1,52 @@
+{
+  "title": "The Light Below",
+  "author": "Adventure Library",
+  "first": "1",
+  "last": 4,
+  "leaves": 0,
+  "offset": 0,
+  "presentation": {
+    "storageKey": "the-light-below:1",
+    "heading": "The Light/Below",
+    "cover": "ink-start",
+    "description": "A diver swims toward a working lighthouse on the ocean floor.",
+    "intro": "Your radio picks up a distress call from the bottom of the sea. You know the voice.",
+    "log": "Dive log",
+    "noun": "dive",
+    "begin": "Begin the dive",
+    "restart": "New dive",
+    "glyph": "sub",
+    "badge": "Deep sea mystery"
+  },
+  "pages": {
+    "1": {
+      "text": "Six hundred metres down, a lighthouse flickers on.",
+      "links": [
+        {
+          "page": 2
+        }
+      ]
+    },
+    "2": {
+      "text": "Your own voice crackles over the radio. “Don’t open the door.”",
+      "links": [
+        {
+          "page": 3
+        },
+        {
+          "page": 4
+        }
+      ]
+    },
+    "3": {
+      "text": "The lock clicks open. The sea stops at the threshold. You’re dry. Outside the glass, another you reaches for the door. You grab the microphone. “Don’t open the door.”",
+      "ending": true,
+      "links": []
+    },
+    "4": {
+      "text": "“Why?” you ask. “Look under the light.” The reef opens one enormous eye. The lighthouse swings towards you. It was bait.",
+      "ending": true,
+      "links": []
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# Builds are local. Keep any private source material outside this checkout.
+dist/
+node_modules/
+.env
+.env.*
+.DS_Store
+*.tmp
+*.pdf
+*.epub
+*.mobi
+*.azw*
+*.pem
+*.key
+*.p12
+*.log
+*.wav
+*.mp4
+seed-book-content/
+local/
+private/
